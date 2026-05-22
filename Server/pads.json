@@ -1,0 +1,110 @@
+[
+  {
+    "id": "champ",
+    "type": "sound",
+    "text": "CHAMPION!",
+    "label": "Nhạc trao giải",
+    "icon": "🏆",
+    "colorClass": "pad-slide",
+    "media": "/assets/ChampionMusic.mp3"
+  },
+  {
+    "id": "slide1",
+    "type": "slide",
+    "text": "",
+    "label": "Chiếu Slide 1",
+    "icon": "📽️",
+    "colorClass": "pad-slide",
+    "media": "/slide1.png"
+  },
+  {
+    "id": "video1",
+    "type": "video",
+    "text": "",
+    "label": "Phát Video Intro",
+    "icon": "🎬",
+    "colorClass": "pad-video",
+    "media": "/assets/Intro-Drone.mp4"
+  },
+  {
+    "id": "countdown",
+    "type": "video",
+    "text": "",
+    "label": "Đếm ngược 3s",
+    "icon": "⏱️",
+    "colorClass": "pad-video",
+    "media": "/assets/Count-down.mp4"
+  },
+  {
+    "id": "clear",
+    "type": "clear",
+    "text": "",
+    "label": "Tắt màn hình / Dừng",
+    "icon": "⏹️",
+    "colorClass": "pad-clear",
+    "media": ""
+  },
+  {
+    "type": "video",
+    "label": "1. Video chờ + Đếm ngược mở đầu cuộc thi",
+    "icon": "🎬",
+    "text": "",
+    "colorClass": "pad-video",
+    "media": "/assets/Opening-CountDown-10s.mp4",
+    "audio": "",
+    "id": "mp0ueci0x0p1ir"
+  },
+  {
+    "type": "video",
+    "label": "2. TeamIntro",
+    "icon": "🎵",
+    "text": "",
+    "colorClass": "pad-video",
+    "media": "/assets/Team-intro-1.mp4",
+    "audio": "",
+    "options": [
+      {
+        "label": "Team 1",
+        "media": "/assets/Team-intro-1.mp4"
+      }
+    ],
+    "id": "mp0uejdl04i0ds"
+  },
+  {
+    "type": "sound",
+    "label": "3. intro cuoc thi",
+    "icon": "🎵",
+    "text": "3. intro cuoc thi",
+    "colorClass": "pad-correct",
+    "media": "",
+    "id": "mp0ufbvnn7mn4h"
+  },
+  {
+    "type": "sound",
+    "label": "4. nhac nhay",
+    "icon": "🎵",
+    "text": "4. nhac nhay ",
+    "colorClass": "pad-correct",
+    "media": "",
+    "id": "mp0uhcot6g7gqa"
+  },
+  {
+    "type": "sound",
+    "label": "5. phat bieu",
+    "icon": "🎵",
+    "text": "5. phat bieu",
+    "colorClass": "pad-correct",
+    "media": "",
+    "id": "mp0uicj7buxjmp"
+  },
+  {
+    "type": "image-sound",
+    "label": "Valorant Champions 2025",
+    "icon": "🎵",
+    "text": "Valorant Champions 2025",
+    "colorClass": "pad-correct",
+    "media": "/assets/BACKDROP_DRONE_SOCCER.png",
+    "audio": "/assets/Valorant_Champions_2025_Vandal_Finisher_Music_Extended_(Clean_Loop)_1778567531964.mp3",
+    "id": "mp294xxrnov89p"
+  }
+]
