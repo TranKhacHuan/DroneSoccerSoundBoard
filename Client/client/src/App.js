@@ -35,7 +35,7 @@ const TYPE_OPTIONS = [
   { value: 'clear', label: 'Xóa/Dừng ⏹️ (Tắt màn hình)' },
 ];
 
-const EMOJIS = ['✅','❌','👏','🏆','📽️','🎬','⏱️','⏹️','🎵','🎶','🔔','📢','🎉','🎊','🏅','⚽','🥁','🎤','💡','🔊'];
+const EMOJIS = ['✅', '❌', '👏', '🏆', '📽️', '🎬', '⏱️', '⏹️', '🎵', '🎶', '🔔', '📢', '🎉', '🎊', '🏅', '⚽', '🥁', '🎤', '💡', '🔊'];
 
 const FILE_TYPE_ICONS = { audio: '🎵', video: '🎬', image: '🖼️' };
 const FILE_TYPE_LABELS = { audio: 'Âm thanh', video: 'Video', image: 'Hình ảnh' };

@@ -5,18 +5,28 @@
     "icon": "🏆",
     "text": "CHAMPION!",
     "colorClass": "pad-slide",
-    "media": "/assets/back-drop-dong-vong-loai.gif",
+    "media": "/assets/back-drop-dong-vong-loai_1779785851107.gif",
     "audio": "/assets/ChampionMusic.mp3",
     "id": "champ"
   },
   {
-    "type": "slide",
+    "type": "video",
     "label": "Backdrop động ( không nhạc)",
     "icon": "📽️",
     "text": "",
     "colorClass": "pad-slide",
-    "media": "/assets/back-drop-dong-vong-loai_1779767005206.gif",
+    "media": "",
     "audio": "",
+    "options": [
+      {
+        "label": "Vòng loại",
+        "media": "/assets/backdrop-elemination_M.mp4"
+      },
+      {
+        "label": "Chung kết",
+        "media": "/assets/backdrop-elemination_final_1779782573494.mp4"
+      }
+    ],
     "id": "slide1"
   },
   {
@@ -29,13 +39,14 @@
     "media": "/assets/Intro-Drone.mp4"
   },
   {
-    "id": "countdown",
     "type": "video",
+    "label": "Phát biểu",
+    "icon": "🎤",
     "text": "",
-    "label": "Đếm ngược 3s",
-    "icon": "⏱️",
     "colorClass": "pad-video",
-    "media": "/assets/Count-down.mp4"
+    "media": "/assets/Speech_1779784053680.mp4",
+    "audio": "",
+    "id": "countdown"
   },
   {
     "id": "clear",
@@ -52,7 +63,7 @@
     "icon": "🎬",
     "text": "",
     "colorClass": "pad-video",
-    "media": "/assets/Opening-CountDown-10s.mp4",
+    "media": "/assets/Opening-CountDown-10s-final.mp4",
     "audio": "",
     "id": "mp0ueci0x0p1ir"
   },
@@ -91,12 +102,23 @@
     "id": "mp0uhcot6g7gqa"
   },
   {
-    "type": "sound",
-    "label": "5. phat bieu",
+    "type": "video",
+    "label": "5. Tuyên thệ",
     "icon": "🎵",
-    "text": "5. phat bieu",
+    "text": "",
     "colorClass": "pad-correct",
-    "media": "",
+    "media": "/assets/ref-oauth_1779784933969.mp4",
+    "audio": "",
+    "options": [
+      {
+        "label": "Trọng tài",
+        "media": "/assets/ref-oauth.mp4"
+      },
+      {
+        "label": "Đội thi",
+        "media": ""
+      }
+    ],
     "id": "mp0uicj7buxjmp"
   },
   {
