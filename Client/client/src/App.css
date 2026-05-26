@@ -610,6 +610,89 @@ body {
   overflow: hidden;
 }
 
+.display-media {
+  width: 100vw;
+  height: 100vh;
+  object-fit: contain;
+}
+
+/* Scene transition layer */
+.scene-layer {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+/* === EXIT: nội dung cũ biến mất === */
+.scene-exit {
+  animation: sceneExit 0.3s ease-in forwards;
+}
+
+@keyframes sceneExit {
+  0% { opacity: 1; transform: scale(1); filter: brightness(1); }
+  100% { opacity: 0; transform: scale(0.92); filter: brightness(0.5); }
+}
+
+/* === ENTER: Video - zoom từ trung tâm === */
+.scene-enter-zoom {
+  animation: sceneEnterZoom 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes sceneEnterZoom {
+  0% { opacity: 0; transform: scale(1.15); filter: brightness(2); }
+  40% { opacity: 1; filter: brightness(1.2); }
+  100% { opacity: 1; transform: scale(1); filter: brightness(1); }
+}
+
+/* === ENTER: Slide/Image - trượt lên + fade === */
+.scene-enter-slide {
+  animation: sceneEnterSlide 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes sceneEnterSlide {
+  0% { opacity: 0; transform: translateY(60px) scale(0.96); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* === ENTER: Correct/Sound - nảy lên với glow === */
+.scene-enter-pop {
+  animation: sceneEnterPop 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@keyframes sceneEnterPop {
+  0% { opacity: 0; transform: scale(0.3); }
+  50% { opacity: 1; transform: scale(1.08); }
+  70% { transform: scale(0.96); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+/* === ENTER: Wrong - lắc + flash đỏ === */
+.scene-enter-shake {
+  animation: sceneEnterShake 0.6s ease-out forwards;
+}
+
+@keyframes sceneEnterShake {
+  0% { opacity: 0; transform: translateX(-40px); }
+  20% { opacity: 1; transform: translateX(30px); }
+  40% { transform: translateX(-20px); }
+  60% { transform: translateX(12px); }
+  80% { transform: translateX(-6px); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+
+/* === ENTER: mặc định - fade đơn giản === */
+.scene-enter-fade {
+  animation: sceneEnterFade 0.5s ease-out forwards;
+}
+
+@keyframes sceneEnterFade {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
 .display-text-wrapper {
   perspective: 1000px;
 }
@@ -621,17 +704,16 @@ body {
   text-transform: uppercase;
   letter-spacing: 2px;
   text-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
-  animation: cinematicPop 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
 }
 
 .display-text.correct {
   color: #10b981;
-  text-shadow: 0 0 40px rgba(16, 185, 129, 0.4);
+  text-shadow: 0 0 40px rgba(16, 185, 129, 0.4), 0 0 80px rgba(16, 185, 129, 0.2);
 }
 
 .display-text.wrong {
   color: #f43f5e;
-  text-shadow: 0 0 40px rgba(244, 63, 94, 0.4);
+  text-shadow: 0 0 40px rgba(244, 63, 94, 0.4), 0 0 80px rgba(244, 63, 94, 0.2);
 }
 
 .display-waiting {

@@ -1,21 +1,23 @@
 [
   {
-    "id": "champ",
-    "type": "sound",
-    "text": "CHAMPION!",
+    "type": "image-sound",
     "label": "Nhạc trao giải",
     "icon": "🏆",
+    "text": "CHAMPION!",
     "colorClass": "pad-slide",
-    "media": "/assets/ChampionMusic.mp3"
+    "media": "/assets/back-drop-dong-vong-loai.gif",
+    "audio": "/assets/ChampionMusic.mp3",
+    "id": "champ"
   },
   {
-    "id": "slide1",
     "type": "slide",
-    "text": "",
-    "label": "Chiếu Slide 1",
+    "label": "Backdrop động ( không nhạc)",
     "icon": "📽️",
+    "text": "",
     "colorClass": "pad-slide",
-    "media": "/slide1.png"
+    "media": "/assets/back-drop-dong-vong-loai_1779767005206.gif",
+    "audio": "",
+    "id": "slide1"
   },
   {
     "id": "video1",
@@ -99,12 +101,12 @@
   },
   {
     "type": "image-sound",
-    "label": "Valorant Champions 2025",
+    "label": "Backdrop động ( có nhạc)",
     "icon": "🎵",
-    "text": "Valorant Champions 2025",
+    "text": "",
     "colorClass": "pad-correct",
-    "media": "/assets/BACKDROP_DRONE_SOCCER.png",
-    "audio": "/assets/Valorant_Champions_2025_Vandal_Finisher_Music_Extended_(Clean_Loop)_1778567531964.mp3",
+    "media": "/assets/back-drop-dong-vong-loai.gif",
+    "audio": "/assets/Valorant_Champions_2025_Vandal_Finisher_Music_Extended_(Clean_Loop).mp3",
     "id": "mp294xxrnov89p"
   }
 ]

@@ -535,38 +535,48 @@ function DisplayScreen() {
   const [displayData, setDisplayData] = useState(null);
   const [started, setStarted] = useState(false);
   const [volume, setVolume] = useState(1);
+  const [transition, setTransition] = useState('idle'); // 'idle' | 'exit' | 'enter'
+  const [sceneKey, setSceneKey] = useState(0);
 
   useEffect(() => {
     let currentSound = null;
 
-    // Lắng nghe tín hiệu 'play-action' từ server gửi về
     socket.on('play-action', (data) => {
-      // 1. Xử lý nút CLEAR
+      // Nút CLEAR: hiệu ứng thoát rồi xóa
       if (data.type === 'clear') {
-        setDisplayData(null);
-        if (currentSound) currentSound.stop();
+        setTransition('exit');
+        setTimeout(() => {
+          setDisplayData(null);
+          setTransition('idle');
+          if (currentSound) currentSound.stop();
+        }, 400);
         return;
       }
 
-      // 2. Hiển thị dữ liệu lên màn hình lớn
-      setDisplayData(data);
+      // Hiệu ứng thoát nội dung cũ → chờ → hiệu ứng vào nội dung mới
+      setTransition('exit');
+      setTimeout(() => {
+        setDisplayData(data);
+        setSceneKey(k => k + 1);
+        setTransition('enter');
 
-      // 3. Xử lý phát âm thanh nếu là dạng text/sound
-      if (['correct', 'wrong', 'sound'].includes(data.type) && data.media) {
-        if (currentSound) currentSound.stop();
-        currentSound = new Howl({ src: [mediaUrl(data.media)], html5: true });
-        currentSound.play();
-      }
+        // Phát âm thanh
+        if (['correct', 'wrong', 'sound'].includes(data.type) && data.media) {
+          if (currentSound) currentSound.stop();
+          currentSound = new Howl({ src: [mediaUrl(data.media)], html5: true });
+          currentSound.play();
+        }
+        if (data.type === 'image-sound' && data.audio) {
+          if (currentSound) currentSound.stop();
+          currentSound = new Howl({ src: [mediaUrl(data.audio)], html5: true });
+          currentSound.play();
+        }
 
-      // 4. Xử lý image-sound: hiển thị hình + phát âm thanh
-      if (data.type === 'image-sound' && data.audio) {
-        if (currentSound) currentSound.stop();
-        currentSound = new Howl({ src: [mediaUrl(data.audio)], html5: true });
-        currentSound.play();
-      }
+        // Reset về idle sau khi animation kết thúc
+        setTimeout(() => setTransition('idle'), 800);
+      }, 300);
     });
 
-    // Lắng nghe điều chỉnh âm lượng từ Admin
     socket.on('volume-changed', (vol) => {
       setVolume(vol);
       Howler.volume(vol);
@@ -574,13 +584,29 @@ function DisplayScreen() {
       if (videoEl) videoEl.volume = vol;
     });
 
-    // Dọn dẹp listener khi component unmount
     return () => {
       socket.off('play-action');
       socket.off('volume-changed');
       if (currentSound) currentSound.stop();
     };
   }, []);
+
+  // Chọn class transition dựa trên loại nội dung
+  const getTransitionClass = () => {
+    if (transition === 'exit') return 'scene-exit';
+    if (transition === 'enter' && displayData) {
+      const typeMap = {
+        video: 'scene-enter-zoom',
+        slide: 'scene-enter-slide',
+        'image-sound': 'scene-enter-slide',
+        correct: 'scene-enter-pop',
+        wrong: 'scene-enter-shake',
+        sound: 'scene-enter-pop',
+      };
+      return typeMap[displayData.type] || 'scene-enter-fade';
+    }
+    return '';
+  };
 
   const renderContent = () => {
     if (!started) {
@@ -596,39 +622,30 @@ function DisplayScreen() {
     if (displayData.type === 'video') {
       return (
         <video
-          key={Date.now() + displayData.media}
+          key={sceneKey}
           src={mediaUrl(displayData.media)}
           autoPlay
           controls={false}
-          style={{ width: '100vw', height: '100vh', objectFit: 'contain' }}
+          className="display-media"
           ref={el => { if (el) el.volume = volume; }}
         />
       );
     }
 
-    if (displayData.type === 'slide') {
+    if (displayData.type === 'slide' || displayData.type === 'image-sound') {
       return (
         <img
+          key={sceneKey}
           src={mediaUrl(displayData.media)}
           alt="slide"
-          style={{ width: '100vw', height: '100vh', objectFit: 'contain' }}
-        />
-      );
-    }
-
-    if (displayData.type === 'image-sound') {
-      return (
-        <img
-          src={mediaUrl(displayData.media)}
-          alt="slide"
-          style={{ width: '100vw', height: '100vh', objectFit: 'contain' }}
+          className="display-media"
         />
       );
     }
 
     // Mặc định là hiển thị chữ
     return (
-      <div className="display-text-wrapper">
+      <div key={sceneKey} className="display-text-wrapper">
         <h1 className={`display-text ${displayData.type === 'correct' ? 'correct' : ''} ${displayData.type === 'wrong' ? 'wrong' : ''}`}>
           {displayData.text}
         </h1>
@@ -638,7 +655,9 @@ function DisplayScreen() {
 
   return (
     <div className="display-container">
-      {renderContent()}
+      <div className={`scene-layer ${getTransitionClass()}`}>
+        {renderContent()}
+      </div>
     </div>
   );
 }
